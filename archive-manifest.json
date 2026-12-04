@@ -104,6 +104,14 @@
    "next": ""
   },
   {
+   "id": "w-2026-11-06",
+   "start": "2026-11-06",
+   "title": "",
+   "summary": "",
+   "questions": "",
+   "next": ""
+  },
+  {
    "id": "w-2026-11-20",
    "start": "2026-11-20",
    "title": "",
@@ -3698,6 +3706,16 @@
    "src": "files/week-13/prints/p2-us-supreme-court.svg",
    "title": "Prototype II Prints: US Supreme Court",
    "week": "w-2026-11-20"
+  },
+  {
+   "added": "2026-11-06",
+   "format": "pdf",
+   "id": "bk3suae",
+   "kind": "Presentation",
+   "poster": "files/week-11/posters/Thesis_Exchange_II_Slides.jpg",
+   "src": "files/week-11/Thesis_Exchange_II_Slides.pdf",
+   "title": "Thesis Exchange II",
+   "week": "w-2026-11-06"
   }
  ]
 }
