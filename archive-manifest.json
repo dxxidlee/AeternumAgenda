@@ -104,6 +104,14 @@
    "next": ""
   },
   {
+   "id": "w-2026-11-27",
+   "start": "2026-11-27",
+   "title": "",
+   "summary": "",
+   "questions": "",
+   "next": ""
+  },
+  {
    "id": "w-2026-12-04",
    "start": "2026-12-04",
    "title": "",
@@ -3513,6 +3521,73 @@
    "src": "files/week-15/Thesis_Proposal_Final.pdf",
    "title": "Thesis Proposal",
    "week": "w-2026-12-04"
+  },
+  {
+   "added": "2026-11-27",
+   "format": "pdf",
+   "id": "rzo49vm",
+   "kind": "Presentation",
+   "src": "files/week-14/Prototype_II_Final_Presentation.pdf",
+   "title": "Prototype II Final Presentation",
+   "week": "w-2026-11-27",
+   "poster": "files/week-14/posters/Prototype_II_Final_Presentation.jpg"
+  },
+  {
+   "added": "2026-11-27",
+   "format": "image",
+   "id": "3xfw2ib",
+   "kind": "Prototype",
+   "src": "files/week-14/RxOrderDisplay-specimen.png",
+   "title": "RX Order Display V3, Specimen and Font",
+   "week": "w-2026-11-27",
+   "url": "files/week-14/RxOrderDisplay.otf"
+  },
+  {
+   "added": "2026-11-27",
+   "format": "image",
+   "id": "mevrd84",
+   "kind": "Experiment",
+   "src": "files/week-14/RX_Order_Display_Balance.png",
+   "title": "RX Order Display, Spacing Before and After",
+   "week": "w-2026-11-27"
+  },
+  {
+   "added": "2026-11-27",
+   "format": "image",
+   "id": "yjyt88d",
+   "kind": "Prototype",
+   "src": "files/week-14/1-RxOrderDisplay-cascade-4x5.png",
+   "title": "RX Order Display, Cascade",
+   "week": "w-2026-11-27"
+  },
+  {
+   "added": "2026-11-27",
+   "format": "image",
+   "id": "8b12p50",
+   "kind": "Prototype",
+   "src": "files/week-14/theroaringlion.png",
+   "title": "The Roaring Lion",
+   "week": "w-2026-11-27"
+  },
+  {
+   "added": "2026-11-27",
+   "format": "video",
+   "id": "k6ru4i9",
+   "kind": "Prototype",
+   "src": "files/week-14/RxOrderDisplay-bezier-4x5-4K-light_1.mp4",
+   "title": "RX Order Display, Bezier",
+   "week": "w-2026-11-27",
+   "poster": "files/week-14/posters/RxOrderDisplay-bezier-4x5-4K-light_1.jpg"
+  },
+  {
+   "added": "2026-11-27",
+   "format": "video",
+   "id": "z13sl2u",
+   "kind": "Prototype",
+   "src": "files/week-14/RxOrderDisplay-flip-4x5-4K-light_1.mp4",
+   "title": "RX Order Display, Flip",
+   "week": "w-2026-11-27",
+   "poster": "files/week-14/posters/RxOrderDisplay-flip-4x5-4K-light_1.jpg"
   }
  ]
 }
