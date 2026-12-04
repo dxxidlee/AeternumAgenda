@@ -3544,7 +3544,7 @@
    "id": "rzo49vm",
    "kind": "Presentation",
    "src": "files/week-13/Prototype_II_Final_Presentation.pdf",
-   "title": "Prototype II Final Presentation",
+   "title": "Prototype II",
    "week": "w-2026-11-20",
    "poster": "files/week-13/posters/Prototype_II_Final_Presentation.jpg"
   },
@@ -3554,7 +3554,7 @@
    "id": "3xfw2ib",
    "kind": "Prototype",
    "src": "files/week-13/RxOrderDisplay-specimen.png",
-   "title": "RX Order Display V3, Specimen and Font",
+   "title": "RX Order Display: Specimen",
    "week": "w-2026-11-20",
    "url": "files/week-13/RxOrderDisplay.otf"
   },
@@ -3564,7 +3564,7 @@
    "id": "mevrd84",
    "kind": "Experiment",
    "src": "files/week-13/RX_Order_Display_Balance.png",
-   "title": "RX Order Display, Spacing Before and After",
+   "title": "RX Order Display: Spacing",
    "week": "w-2026-11-20"
   },
   {
@@ -3573,7 +3573,7 @@
    "id": "yjyt88d",
    "kind": "Prototype",
    "src": "files/week-13/1-RxOrderDisplay-cascade-4x5.png",
-   "title": "RX Order Display, Cascade",
+   "title": "RX Order Display: Cascade",
    "week": "w-2026-11-20"
   },
   {
@@ -3591,7 +3591,7 @@
    "id": "k6ru4i9",
    "kind": "Prototype",
    "src": "files/week-13/RxOrderDisplay-bezier-4x5-4K-light_1.mp4",
-   "title": "RX Order Display, Bezier",
+   "title": "RX Order Display: Bezier",
    "week": "w-2026-11-20",
    "poster": "files/week-13/posters/RxOrderDisplay-bezier-4x5-4K-light_1.jpg"
   },
@@ -3601,7 +3601,7 @@
    "id": "z13sl2u",
    "kind": "Prototype",
    "src": "files/week-13/RxOrderDisplay-flip-4x5-4K-light_1.mp4",
-   "title": "RX Order Display, Flip",
+   "title": "RX Order Display: Flip",
    "week": "w-2026-11-20",
    "poster": "files/week-13/posters/RxOrderDisplay-flip-4x5-4K-light_1.jpg"
   },
