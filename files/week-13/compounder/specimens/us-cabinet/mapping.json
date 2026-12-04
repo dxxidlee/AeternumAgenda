@@ -1,0 +1,169 @@
+{
+  "specimen": "us-cabinet",
+  "name": "US Cabinet",
+  "row": "one holder of a cabinet department-head post (15 current secretaries and the Attorney General, plus War, Navy, Postmaster General, Commerce and Labor, HEW), 1789 to present",
+  "source": "Wikidata P39 holders of 19 department-head position items with P580/P582 qualifiers (CC0; roster snapshot in raw/wikidata-roster.json); OMB Historical Table 4.1 Outlays by Agency 1962 to 2031 (US government work); BLS CPI-U; Wikimedia pageviews; Lift Wing articlequality. Cross-checked against the Senate Manual 'Cabinet Officers, 1789 to 2019'. See SOURCES.md in this folder.",
+  "power": {
+    "definition": "outlays of the department(s) the person headed in each year in office, OMB Historical Table 4.1 actuals 1962 to 2025, constant 2025 USD (BLS CPI-U annual averages, deflated by the fiscal year of the outlay); power.csv has one record per person-year with a Table 4.1 row; rows.csv carries the latest year",
+    "field": "Table 4.1 row for the department (crosswalk below) x fiscal year, millions of current dollars x 1e6 x CPI(2025)/CPI(year)",
+    "source": "https://www.whitehouse.gov/wp-content/uploads/2026/04/hist04z1_fy2027.xlsx, downloaded 2026-11-11",
+    "note": "Fiscal year treated as the calendar year of the same number; the 1976 transition quarter (TQ) and the 2026 to 2031 estimates are dropped, so a secretary first in office in 2026 has no record yet. Holders before 1962 and all Secretaries of War, Navy, Commerce and Labor and Postmasters General have no record (Table 4.1 begins 1962 and has no USPS agency row) and render as excluded. A person holding two posts in one year gets the sum.",
+    "crosswalk": {
+      "Secretary of State": "Department of State",
+      "Secretary of the Treasury": "Department of the Treasury",
+      "Secretary of Defense": "Department of Defense--Military Programs",
+      "Attorney General": "Department of Justice",
+      "Secretary of the Interior": "Department of the Interior",
+      "Secretary of Agriculture": "Department of Agriculture",
+      "Secretary of Commerce": "Department of Commerce",
+      "Secretary of Labor": "Department of Labor",
+      "Secretary of Health and Human Services": "Department of Health and Human Services",
+      "Secretary of Health, Education, and Welfare (1953 to 1979; Wikidata records these holders under the HHS position item, so HHS stints in years before 1980)": "Department of Health and Human Services + Department of Education (Table 4.1 restates HEW history under its two successor rows)",
+      "Secretary of Housing and Urban Development": "Department of Housing and Urban Development",
+      "Secretary of Transportation": "Department of Transportation",
+      "Secretary of Energy": "Department of Energy",
+      "Secretary of Education": "Department of Education",
+      "Secretary of Veterans Affairs": "Department of Veterans Affairs",
+      "Secretary of Homeland Security": "Department of Homeland Security",
+      "Secretary of War, Secretary of the Navy, Postmaster General, Secretary of Commerce and Labor": "no row (defunct before 1962, or USPS off-budget inside Other Independent Agencies)"
+    }
+  },
+  "era": {
+    "field": "start = earliest P580 year over the person's cabinet posts; end = latest P582 year, 2026 if a post has no end date",
+    "note": "a post with neither P580 nor P582 is dropped; a post with only one of the two uses it for both. With per-year power, a holder renders in era year Y only if a Table 4.1 record exists for Y"
+  },
+  "variables": {
+    "001": {
+      "name": "Seniority",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "JR",
+        "DS",
+        "SD",
+        "ACD",
+        "CD",
+        "ECD",
+        "CCO"
+      ],
+      "rule": "years in cabinet posts summed over the person's posts (end year minus start year, 2026 if open): 0-1 JR, 2-3 DS, 4-5 SD, 6-9 ACD, 10-14 CD, 15-24 ECD, 25+ CCO (shared default bands)",
+      "shortcut": "career total, not tenure at era"
+    },
+    "002": {
+      "name": "Title",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "IC",
+        "LEAD",
+        "MGR",
+        "DIR",
+        "VP",
+        "SVP",
+        "C"
+      ],
+      "rule": "highest post held, ranked by the presidential line of succession (3 U.S.C. 19 order): State, Treasury, Defense (and War), Attorney General = C; Interior, Agriculture, Commerce, Labor (and Commerce and Labor) = SVP; all other secretaries, Navy, Postmaster General, HEW = VP. Three levels only, compressed scale."
+    },
+    "003": {
+      "name": "Credential",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "NONE",
+        "BA",
+        "MA",
+        "PHD",
+        "IVY"
+      ],
+      "rule": "wd.credential: Wikidata P69 with P512 degree labels; any Ivy League school (or a school whose parent is one) IVY; doctorate, JD or MD PHD; master's or MBA, or a law/business/medical school with no degree label, MA; bachelor's or unlabeled attendance BA; no P69 statement empty (unknown, not NONE)"
+    },
+    "004": null,
+    "005": {
+      "name": "Access",
+      "class": "A",
+      "direct": true,
+      "levels": [
+        "OUT",
+        "LIST",
+        "ROOM",
+        "TABLE",
+        "CALL"
+      ],
+      "rule": "highest post held: Secretary of State or the Treasury CALL; other inner cabinet (Defense, War, Attorney General) TABLE; all outer-cabinet posts LIST. ROOM and OUT unused.",
+      "shortcut": "inner/outer cabinet is the conventional grouping, not a statute; tenure under the same president (SOURCES.md idea) not applied"
+    },
+    "006": {
+      "name": "Visibility",
+      "class": "A",
+      "direct": false,
+      "levels": [
+        "0",
+        "1K",
+        "100K",
+        "1M",
+        "VERIFIED"
+      ],
+      "rule": "wd.visibility: English Wikipedia pageviews in calendar 2025 of the item's enwiki article; <1K 0, 1K, 100K, 1M; no article or failed fetch empty",
+      "proxy": "shared proxy, see data/SOURCES.md Proxy log"
+    },
+    "007": {
+      "name": "Lineage",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "FIRST-GEN",
+        "SECOND",
+        "LEGACY",
+        "HEIR"
+      ],
+      "rule": "wd.lineage over Wikidata relatives (P22 P25 P26 P40 P3373 P1038): institution positions = the 19 cabinet position items in build.py POS plus peers US representative Q13218630, US senator Q4416090, President Q11696; a relative holding any P39 SECOND, one of these positions LEGACY, a parent HEIR",
+      "proxy": "shared proxy, flagged; missing relatives undercount"
+    },
+    "008": {
+      "name": "Language",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "NONE",
+        "ACCENTED",
+        "FLUENT",
+        "NATIVE"
+      ],
+      "rule": "wd.language: P103 native language English NATIVE; P1412 or US birthplace (P19 country) FLUENT or NATIVE per lib; born elsewhere with no native claim ACCENTED; no record empty",
+      "proxy": "shared proxy, flagged; birthplace and declared language only, never names"
+    },
+    "009": {
+      "name": "Appearance",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "UNSEEN",
+        "PLAIN",
+        "POLISHED",
+        "CAMERA-READY"
+      ],
+      "rule": "wd.appearance: age at the last year in office (end year, 2025 if sitting) from Wikidata P569: <40 CAMERA-READY, 40-54 POLISHED, 55-69 PLAIN, 70+ UNSEEN",
+      "proxy": "shared proxy, flagged; age only, no image-derived judgment"
+    },
+    "010": {
+      "name": "Machine",
+      "class": "X",
+      "direct": false,
+      "levels": [
+        "FLAGGED",
+        "FILTERED",
+        "RANKED",
+        "RECOMMENDED"
+      ],
+      "rule": "wd.machine: Lift Wing enwiki-articlequality on the article's current revision; Stub FLAGGED, Start/C FILTERED, B/GA RANKED, FA RECOMMENDED; no article or failed fetch empty",
+      "proxy": "shared proxy"
+    }
+  },
+  "nulls": {
+    "004": "OGE Form 278e nominee reports exist only as per-person PDFs on oge.gov and in Senate committee files; no bulk or machine-readable source, and nothing before 1978"
+  },
+  "defaultEra": [
+    1962,
+    2025
+  ]
+}

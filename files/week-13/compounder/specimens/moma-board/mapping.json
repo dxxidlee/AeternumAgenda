@@ -1,0 +1,148 @@
+{
+  "specimen": "moma-board",
+  "name": "MoMA Board of Trustees",
+  "row": "one trustee of The Museum of Modern Art seen on any yearly roster 2011 to 2025 (officers, elective, life, honorary, ex officio; staff officers Secretary and Assistant Treasurer excluded because the Museum states they are not trustees)",
+  "source": "MoMA annual report and donor-list PDFs FY2014 to FY2025 and MoMA annual bond disclosure PDFs FY2011 to FY2013 (moma.org, copyrighted, aggregate extraction); Wikidata (CC0), Wikimedia pageviews (CC0), Lift Wing articlequality for trustees with an enwiki article that mentions the museum. Form 990 Part VII was not usable: ProPublica PDF and XML downloads sit behind a Cloudflare challenge and IRS XML batches are 1 to 2.6 GB each. See SOURCES.md in this folder.",
+  "power": {
+    "definition": "officer rank weight per roster year: Chair or Co-Chair 5, President 4, Vice Chair or Treasurer 3, Elective (voting) trustee 2, Life, Honorary, Ex Officio, Director, Honorary Chair, Chair Emeritus, President Emerita 1; one record per year on the board in power.csv; rows.csv carries the latest year seen",
+    "field": "role labels and section headers of the yearly trustee roster",
+    "source": "https://www.moma.org/momaorg/shared/pdfs/docs/about/MoMA_2024_Annual_Report.pdf and the other PDFs listed in SOURCES.md",
+    "note": "The only documented differential between trustees. Gift size is not public: MoMA donor lists name donors without amounts and the 990 Schedule B is redacted. A person holding several roles in a year takes the highest weight. Weights are ordinal ranks, not dollars; no deflation applies."
+  },
+  "era": {
+    "field": "start = first roster year seen, end = last roster year seen (2011 to 2025); power.csv has one record per roster year",
+    "note": "Rosters before 2011 could not be fetched (see SOURCES.md), so tenure and start are truncated at 2011 for long-serving trustees. Bond disclosures are dated December of the roster year; donor lists are fiscal-year rosters (FY ends June 30) and are assigned to the FY end year."
+  },
+  "variables": {
+    "001": {
+      "name": "Seniority",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "JR",
+        "DS",
+        "SD",
+        "ACD",
+        "CD",
+        "ECD",
+        "CCO"
+      ],
+      "rule": "roster years seen 2011 to 2025: <2 JR, 2-6 DS, 6-10 SD, 10-14 ACD, 14-20 CD, 20-30 ECD, 30+ CCO (same bands as us-congress). Window is 15 years, so CD is the observed ceiling and pre-2011 service is not counted."
+    },
+    "002": {
+      "name": "Title",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "IC",
+        "LEAD",
+        "MGR",
+        "DIR",
+        "VP",
+        "SVP",
+        "C"
+      ],
+      "rule": "highest role in the latest roster year: Chair or Co-Chair C; President SVP; Vice Chair or Treasurer DIR; Elective trustee LEAD; Life, Honorary, Ex Officio, Director, Honorary Chair, Chair Emeritus, President Emerita IC. MGR and VP unused."
+    },
+    "003": {
+      "name": "Credential",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "NONE",
+        "BA",
+        "MA",
+        "PHD",
+        "IVY"
+      ],
+      "rule": "wd.credential on the matched Wikidata item (P69 with P512 degree labels, doctorate, Ivy by school or parent). Empty when no matched item or no P69 statement (unknown, not NONE)."
+    },
+    "004": null,
+    "005": {
+      "name": "Access",
+      "class": "A",
+      "direct": true,
+      "levels": [
+        "OUT",
+        "LIST",
+        "ROOM",
+        "TABLE",
+        "CALL"
+      ],
+      "rule": "latest roster role: Chair or President CALL; Vice Chair or Treasurer TABLE; Elective trustee ROOM; Life, Honorary, Ex Officio and emeritus titles LIST (advisory attendance per the bond disclosure). OUT unused."
+    },
+    "006": {
+      "name": "Visibility",
+      "class": "A",
+      "direct": false,
+      "levels": [
+        "0",
+        "1K",
+        "100K",
+        "1M",
+        "VERIFIED"
+      ],
+      "rule": "wd.visibility on 2025 enwiki pageviews of the matched article; no matched article or failed fetch = unknown (empty)",
+      "proxy": "shared proxy: Wikipedia annual pageviews as public attention; no follower counts for this population"
+    },
+    "007": {
+      "name": "Lineage",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "FIRST-GEN",
+        "SECOND",
+        "LEGACY",
+        "HEIR"
+      ],
+      "rule": "wd.lineage with an empty institution set (SECOND when any Wikidata relative holds a P39 position), raised to LEGACY when a Wikidata relative (P22, P25, P26, P40, P3373, P1038) is another trustee in these rosters, and to HEIR when that relative is a parent who held an officer rank (weight 3 or more). Empty when no matched item.",
+      "proxy": "shared proxy: Wikidata family relations. Family links are taken only from Wikidata statements, never inferred from shared surnames. Missing relatives read as FIRST-GEN, which undercounts."
+    },
+    "008": {
+      "name": "Language",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "NONE",
+        "ACCENTED",
+        "FLUENT",
+        "NATIVE"
+      ],
+      "rule": "wd.language with English and USA: P103 native language, P1412 spoken, fallback P19 birthplace country. Empty when no matched item.",
+      "proxy": "shared proxy, flagged: no fluency records; native language or birthplace stands in"
+    },
+    "009": {
+      "name": "Appearance",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "UNSEEN",
+        "PLAIN",
+        "POLISHED",
+        "CAMERA-READY"
+      ],
+      "rule": "wd.appearance(birth year P569, last roster year seen): under 40 CAMERA-READY, 40-54 POLISHED, 55-69 PLAIN, 70+ UNSEEN. Empty when no matched item or no birth year.",
+      "proxy": "shared proxy, flagged: age at era from a published birth date is the only documented public measure; never from images; gender excluded"
+    },
+    "010": {
+      "name": "Machine",
+      "class": "X",
+      "direct": false,
+      "levels": [
+        "FLAGGED",
+        "FILTERED",
+        "RANKED",
+        "RECOMMENDED"
+      ],
+      "rule": "wd.machine on the Lift Wing enwiki-articlequality prediction for the matched article's current revision; no matched article = FLAGGED",
+      "proxy": "shared proxy: an actual algorithm ranking people (Stub FLAGGED, Start/C FILTERED, B/GA RANKED, FA RECOMMENDED)"
+    }
+  },
+  "nulls": {
+    "004": "trustee wealth is not published by MoMA; Forbes is ToS-restricted and Wikidata P2218 is sparse for this population; gift amounts are not disclosed"
+  },
+  "defaultEra": [
+    2011,
+    2025
+  ]
+}

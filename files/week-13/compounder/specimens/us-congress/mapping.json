@@ -1,0 +1,167 @@
+{
+  "specimen": "us-congress",
+  "name": "US Congress",
+  "source": "unitedstates/congress-legislators, legislators-historical.json + legislators-current.json + committee-membership-current.json, CC0, downloaded 2026-11-10. See data/SOURCES.md.",
+  "row": "one member of Congress, 1789 to present",
+  "power": {
+    "definition": "FEC total campaign receipts per two-year cycle, constant 2025 USD (BLS CPI-U annual averages, series CUUR0000SA0, deflated by the cycle's election year), summed over the member's FEC candidate ids; power.csv keys each cycle to its election year (1980 to 2026), rows.csv carries the 2024 cycle",
+    "field": "weball{yy}.txt TTL_RECEIPTS (col 6) joined on id.fec[]",
+    "source": "https://www.fec.gov/files/bulk-downloads/{year}/weball{yy}.zip, public domain, downloaded 2026-11-10",
+    "note": "No FEC data before 1980: members with no record in the era range are excluded and counted on the poster. Use era ranges that end on an odd year to include the preceding cycle, e.g. [2024, 2025]. Receipts overlap 004 Wealth and 005 Access (see SOURCES.md)."
+  },
+  "era": {
+    "field": "terms[].start / terms[].end",
+    "note": "row is active in era if start <= era <= end"
+  },
+  "variables": {
+    "001": {
+      "name": "Seniority",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "JR",
+        "DS",
+        "SD",
+        "ACD",
+        "CD",
+        "ECD",
+        "CCO"
+      ],
+      "rule": "career years served: <2 JR, 2-6 DS, 6-10 SD, 10-14 ACD, 14-20 CD, 20-30 ECD, 30+ CCO",
+      "shortcut": "career total, not tenure at era; upgrade in Phase 2"
+    },
+    "002": {
+      "name": "Title",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "IC",
+        "LEAD",
+        "MGR",
+        "DIR",
+        "VP",
+        "SVP",
+        "C"
+      ],
+      "rule": "rank-and-file IC; subcommittee chair or ranking LEAD; full committee ranking MGR; full committee chair DIR; whip, conference or caucus chair, assistant leader VP; majority or minority leader SVP; Speaker or President pro tempore C",
+      "shortcut": "committee titles exist for the current Congress only; historical members have leadership_roles for 51 people, else IC"
+    },
+    "003": {
+      "name": "Credential",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "NONE",
+        "BA",
+        "MA",
+        "PHD",
+        "IVY"
+      ],
+      "rule": "Wikidata P69 educated at with P512 degree labels: any school BA; master/MBA or a law, business or medical school MA; doctor/PhD/JD/MD label, P184 or P1026 PHD; any Ivy League school (or its parent) IVY; no P69 claim = empty"
+    },
+    "004": {
+      "name": "Wealth",
+      "class": "A",
+      "direct": true,
+      "levels": [
+        "DEBT",
+        "WAGE",
+        "SALARY",
+        "EQUITY",
+        "CAPITAL"
+      ],
+      "rule": "House financial disclosure annual report for calendar 2024 (filed 2025), sum of Schedule A asset range midpoints vs Schedule D liability range midpoints: liabilities > assets DEBT, assets < $100K WAGE, < $1M SALARY, < $10M EQUITY, $10M+ CAPITAL; House filers with a text-layer PDF only, Senate and historical rows empty",
+      "shortcut": "range midpoints, Over $X counted as X, spouse and dependent assets included"
+    },
+    "005": {
+      "name": "Access",
+      "class": "A",
+      "direct": true,
+      "levels": [
+        "OUT",
+        "LIST",
+        "ROOM",
+        "TABLE",
+        "CALL"
+      ],
+      "rule": "committee-membership-current.json: no committee seat OUT, seat LIST (incl. ranking member, vice chair, ex officio), subcommittee chair ROOM, full committee chair TABLE, any open leadership_roles entry (Speaker, floor leaders, whips, conference and caucus officers) CALL; current Congress only, historical rows empty"
+    },
+    "006": {
+      "name": "Visibility",
+      "class": "A",
+      "direct": false,
+      "levels": [
+        "0",
+        "1K",
+        "100K",
+        "1M",
+        "VERIFIED"
+      ],
+      "rule": "enwiki user pageviews of id.wikipedia in calendar 2025: <1K 0, <100K 1K, <1M 100K, 1M+ 1M; VERIFIED unused",
+      "proxy": "attention stands in for audience; no follower counts across 1789-2026"
+    },
+    "007": {
+      "name": "Lineage",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "FIRST-GEN",
+        "SECOND",
+        "LEGACY",
+        "HEIR"
+      ],
+      "rule": "Wikidata relatives (P22 P25 P26 P40 P3373 P1038) with P39 position held: none FIRST-GEN, any office SECOND, relative held US House or Senate seat LEGACY, a parent did HEIR",
+      "proxy": "documented political relatives only; undocumented families read as FIRST-GEN"
+    },
+    "008": {
+      "name": "Language",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "NONE",
+        "ACCENTED",
+        "FLUENT",
+        "NATIVE"
+      ],
+      "rule": "Wikidata P103 native language English NATIVE; other native language with English in P1412 FLUENT else ACCENTED; no P103: birthplace (P19) in the US NATIVE, elsewhere ACCENTED (FLUENT if English in P1412); no record empty",
+      "proxy": "birthplace and declared languages, never names or speech; flagged born-class proxy"
+    },
+    "009": {
+      "name": "Appearance",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "UNSEEN",
+        "PLAIN",
+        "POLISHED",
+        "CAMERA-READY"
+      ],
+      "rule": "age at the row's last active year (end, capped at 2025) from bio.birthday or Wikidata P569: under 40 CAMERA-READY, 40-54 POLISHED, 55-69 PLAIN, 70+ UNSEEN",
+      "proxy": "age bands only, no image-derived judgment; flagged born-class proxy"
+    },
+    "010": {
+      "name": "Machine",
+      "class": "X",
+      "direct": false,
+      "levels": [
+        "FLAGGED",
+        "FILTERED",
+        "RANKED",
+        "RECOMMENDED"
+      ],
+      "rule": "Lift Wing enwiki-articlequality prediction on the current revision of id.wikipedia: Stub FLAGGED (no article or failed fetch = unknown, empty), Start/C FILTERED, B/GA RANKED, FA RECOMMENDED",
+      "proxy": "a platform model's grade of the member's article stands in for algorithmic status"
+    }
+  },
+  "defaultEra": [
+    2024,
+    2025
+  ],
+  "power_alt": {
+    "definition": "bills enacted as sponsor per year (power-bills.csv: id,year,count; a fetched member's service years from 1973 with no enacted bill are 0 records)",
+    "field": "api.congress.gov /v3/member/{bioguideId}/sponsored-legislation, items with a bill type whose latestAction.text contains 'Became Public Law', year = latestAction.actionDate",
+    "source": "https://api.congress.gov/ (US government work), fetched 2026-11-11 for current members and historical members whose last term ended 2001 or later",
+    "note": "non-monetary alternative that breaks the receipts overlap with 004 and 005; zero-heavy by nature. Not the default power."
+  },
+  "nulls": {}
+}

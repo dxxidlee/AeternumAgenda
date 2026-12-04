@@ -104,6 +104,14 @@
    "next": ""
   },
   {
+   "id": "w-2026-11-20",
+   "start": "2026-11-20",
+   "title": "",
+   "summary": "",
+   "questions": "",
+   "next": ""
+  },
+  {
    "id": "w-2026-11-27",
    "start": "2026-11-27",
    "title": "",
@@ -3588,6 +3596,108 @@
    "title": "RX Order Display, Flip",
    "week": "w-2026-11-27",
    "poster": "files/week-14/posters/RxOrderDisplay-flip-4x5-4K-light_1.jpg"
+  },
+  {
+   "added": "2026-11-20",
+   "format": "link",
+   "id": "63tk0gt",
+   "kind": "Prototype",
+   "url": "files/week-13/compounder/index.html",
+   "embed": true,
+   "poster": "files/week-13/posters/compounder.jpg",
+   "title": "RX Order Compounder",
+   "notes": "The Compounder: a generative system that renders any power hierarchy as a poster. Ten institutions, ten variables, whitespace is power.",
+   "week": "w-2026-11-20"
+  },
+  {
+   "added": "2026-11-20",
+   "format": "image",
+   "id": "4dkl3xa",
+   "kind": "Prototype",
+   "src": "files/week-13/prints/p2-academy-awards.svg",
+   "title": "Prototype II Prints: Academy Awards",
+   "week": "w-2026-11-20"
+  },
+  {
+   "added": "2026-11-20",
+   "format": "image",
+   "id": "bnojjtv",
+   "kind": "Prototype",
+   "src": "files/week-13/prints/p2-moma-board.svg",
+   "title": "Prototype II Prints: MoMA Board",
+   "week": "w-2026-11-20"
+  },
+  {
+   "added": "2026-11-20",
+   "format": "image",
+   "id": "r61crsg",
+   "kind": "Prototype",
+   "src": "files/week-13/prints/p2-nobel-laureates.svg",
+   "title": "Prototype II Prints: Nobel Laureates",
+   "week": "w-2026-11-20"
+  },
+  {
+   "added": "2026-11-20",
+   "format": "image",
+   "id": "igtq91s",
+   "kind": "Prototype",
+   "src": "files/week-13/prints/p2-research-university-presidents.svg",
+   "title": "Prototype II Prints: Research University Presidents",
+   "week": "w-2026-11-20"
+  },
+  {
+   "added": "2026-11-20",
+   "format": "image",
+   "id": "xc1n97h",
+   "kind": "Prototype",
+   "src": "files/week-13/prints/p2-sp500-boards.svg",
+   "title": "Prototype II Prints: S&P 500 Boards",
+   "week": "w-2026-11-20"
+  },
+  {
+   "added": "2026-11-20",
+   "format": "image",
+   "id": "19s6d4g",
+   "kind": "Prototype",
+   "src": "files/week-13/prints/p2-sp500-ceos.svg",
+   "title": "Prototype II Prints: S&P 500 CEOs",
+   "week": "w-2026-11-20"
+  },
+  {
+   "added": "2026-11-20",
+   "format": "image",
+   "id": "qhsmksw",
+   "kind": "Prototype",
+   "src": "files/week-13/prints/p2-us-cabinet.svg",
+   "title": "Prototype II Prints: US Cabinet",
+   "week": "w-2026-11-20"
+  },
+  {
+   "added": "2026-11-20",
+   "format": "image",
+   "id": "ih5wd1s",
+   "kind": "Prototype",
+   "src": "files/week-13/prints/p2-us-congress.svg",
+   "title": "Prototype II Prints: US Congress",
+   "week": "w-2026-11-20"
+  },
+  {
+   "added": "2026-11-20",
+   "format": "image",
+   "id": "jk6fc8u",
+   "kind": "Prototype",
+   "src": "files/week-13/prints/p2-us-courts-of-appeals.svg",
+   "title": "Prototype II Prints: US Courts of Appeals",
+   "week": "w-2026-11-20"
+  },
+  {
+   "added": "2026-11-20",
+   "format": "image",
+   "id": "jd2gbtw",
+   "kind": "Prototype",
+   "src": "files/week-13/prints/p2-us-supreme-court.svg",
+   "title": "Prototype II Prints: US Supreme Court",
+   "week": "w-2026-11-20"
   }
  ]
 }

@@ -1,0 +1,157 @@
+{
+  "specimen": "sp500-boards",
+  "name": "S&P 500 boards",
+  "row": "one board seat: director x company x fiscal year, from the latest DEF 14A of each S&P 500 constituent (484 cached proxies, 457 with a parsable Director Compensation Table)",
+  "source": "SEC EDGAR DEF 14A Director Compensation Table (Item 402(k)), nominee tables and director biographies (US government filings, public domain); BLS CPI-U; Wikidata (CC0), Wikimedia pageviews, Lift Wing articlequality for 006, 007, 008, 010. See SOURCES.md in this folder.",
+  "power": {
+    "definition": "Director Compensation Table Total for the seat's fiscal year, constant 2025 USD (BLS CPI-U, deflated by fiscal year; 2026 at 1.0)",
+    "field": "last numeric cell of the director's row in the table whose header names Total and Fees Earned / Paid in Cash / Retainer and no Salary column, with 'director' in the header or the 500 characters before it",
+    "source": "https://www.sec.gov/Archives/edgar/data/<cik>/ (data/specimens/sp500-ceos/raw/proxies/<cik>.htm.meta carries filed date and accession)",
+    "note": "Employee directors are paid through the Summary Compensation Table and are absent by construction. $0 totals (directors who joined after year end or declined pay) are excluded, never 0. Executive directors paid through this table (one seat at $24.3M, CIK 1973266) are kept as reported; see SOURCES.md caption."
+  },
+  "era": {
+    "field": "start = end = fiscal year of the compensation table (year in the table header or the 500 characters before it, else filing year minus 1)",
+    "note": "one record per seat, so power.csv is not needed; fiscal 2026 rows are January-2026 fiscal year ends"
+  },
+  "variables": {
+    "001": {
+      "name": "Seniority",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "JR",
+        "DS",
+        "SD",
+        "ACD",
+        "CD",
+        "ECD",
+        "CCO"
+      ],
+      "rule": "fiscal year minus 'Director since' year (nominee table column, or bio phrases 'Director since YYYY', 'has served as a director since YYYY', 'joined the Board in YYYY', 'served on the Board since YYYY'; earliest year wins): 0-1 JR, 2-3 DS, 4-5 SD, 6-9 ACD, 10-14 CD, 15-24 ECD, 25+ CCO (shared default bands). No tenure text = empty"
+    },
+    "002": {
+      "name": "Title",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "IC",
+        "LEAD",
+        "MGR",
+        "DIR",
+        "VP",
+        "SVP",
+        "C"
+      ],
+      "rule": "IC plain director; LEAD chair of a board committee (committee matrix cell 'Chair', '(Chair)' in a committee list, 'Chair of the X Committee' in the bio); MGR lead or presiding independent director; DIR chair of the board (non-executive, independent or unqualified); C executive chair. VP and SVP unused. Role phrases are read within 300 characters after the name and ignored when followed by 'of <Other Company>'."
+    },
+    "003": {
+      "name": "Credential",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "NONE",
+        "BA",
+        "MA",
+        "PHD",
+        "IVY"
+      ],
+      "rule": "bio degree parse: IVY when Harvard, Yale, Princeton, Columbia University/Business/Law School, Cornell, Dartmouth, Brown University, University of Pennsylvania or Wharton appears within 120 characters of a degree token; else PHD (Ph.D., J.D., M.D., doctorate, Sc.D., Ed.D., D.B.A.), MA (M.B.A., M.A., M.S., LL.M., master's, business/law/medical school), BA (B.A., B.S., A.B., bachelor's, 'graduated from', 'degree in'). No degree text: wd.credential from Wikidata P69/P512 for the matched person, else empty. NONE is never assigned (absence of a degree cannot be read from a bio)."
+    },
+    "004": {
+      "name": "Wealth",
+      "class": "A",
+      "direct": true,
+      "levels": [
+        "DEBT",
+        "WAGE",
+        "SALARY",
+        "EQUITY",
+        "CAPITAL"
+      ],
+      "rule": "beneficial ownership table of the same proxy, ranked within the company: CAPITAL percent of class >= 5; EQUITY shares above the median of the company's directors with a parsed share count; SALARY shares at or below that median; WAGE zero shares. DEBT unused. No ownership row parsed = empty. Shares = largest share-count cell in the director's row (total beneficial ownership)",
+      "shortcut": "a within-company ordinal, not dollars; share prices are not applied"
+    },
+    "005": {
+      "name": "Access",
+      "class": "A",
+      "direct": true,
+      "levels": [
+        "OUT",
+        "LIST",
+        "ROOM",
+        "TABLE",
+        "CALL"
+      ],
+      "rule": "CALL board chair or lead/presiding director; TABLE committee chair; ROOM member of two or more committees; LIST one committee; OUT no committee. Committees counted from the committee matrix or nominee table (text markers only) and from bio lists ('Committees • Audit • Finance', 'member of the Audit and Finance Committees'); OUT, LIST and ROOM are assigned only at companies where committees were read for at least half the board, otherwise empty",
+      "shortcut": "icon-only matrices read as no committee text, so counts are a lower bound"
+    },
+    "006": {
+      "name": "Visibility",
+      "class": "A",
+      "direct": false,
+      "levels": [
+        "0",
+        "1K",
+        "100K",
+        "1M",
+        "VERIFIED"
+      ],
+      "rule": "wd.visibility: 2025 enwiki pageviews of the matched person's article; no match, no article or failed fetch = empty",
+      "proxy": "shared proxy, see data/SOURCES.md Proxy log"
+    },
+    "007": {
+      "name": "Lineage",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "FIRST-GEN",
+        "SECOND",
+        "LEGACY",
+        "HEIR"
+      ],
+      "rule": "wd.lineage over Wikidata relatives (P22 P25 P26 P40 P3373 P1038) with peer position set {Q484876 chief executive officer}: relative with any P39 SECOND, relative with a CEO position LEGACY, parent HEIR; no match = empty",
+      "proxy": "documented Wikidata relatives only; board seats are rarely stored as P39, so LEGACY/HEIR are undercounted"
+    },
+    "008": {
+      "name": "Language",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "NONE",
+        "ACCENTED",
+        "FLUENT",
+        "NATIVE"
+      ],
+      "rule": "wd.language: P103 native language English NATIVE, else P1412, else birthplace country (US = NATIVE); no match = empty",
+      "proxy": "birthplace stands in for accent; flagged"
+    },
+    "009": {
+      "name": "Appearance",
+      "class": "B",
+      "direct": true,
+      "levels": [
+        "UNSEEN",
+        "PLAIN",
+        "POLISHED",
+        "CAMERA-READY"
+      ],
+      "rule": "wd.appearance bands on the SEC-disclosed age at the fiscal year (nominee table Age column, 'Age: NN' or 'Name, NN,' in the bio): <40 CAMERA-READY, 40-54 POLISHED, 55-69 PLAIN, 70+ UNSEEN. No disclosed age: Wikidata P569 birth year for the matched person, else empty",
+      "proxy": "age only, no image judgments; the disclosure is SEC-mandated, which is why the gate is marked direct"
+    },
+    "010": {
+      "name": "Machine",
+      "class": "X",
+      "direct": false,
+      "levels": [
+        "FLAGGED",
+        "FILTERED",
+        "RANKED",
+        "RECOMMENDED"
+      ],
+      "rule": "wd.machine: Lift Wing enwiki-articlequality of the matched person's article; Stub FLAGGED, Start/C FILTERED, B/GA RANKED, FA RECOMMENDED; no match, no article or failed fetch = empty",
+      "proxy": "shared proxy"
+    }
+  },
+  "nulls": {},
+  "defaultEra": 2025
+}

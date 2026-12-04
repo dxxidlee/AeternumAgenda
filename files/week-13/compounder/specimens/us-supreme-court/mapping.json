@@ -1,0 +1,150 @@
+{
+  "specimen": "us-supreme-court",
+  "name": "US Supreme Court",
+  "row": "one justice, 1789 to present (116 people; 5 elevated to Chief count once)",
+  "source": "FJC Biographical Directory export (federal-judicial-service, demographics, education; US government work) for roster, dates, title, credential; Supreme Court Database Legacy 07 + 2025 Release 01 justice-centered Citation files (citation required) for power and Access; Wikidata (CC0), Wikimedia pageviews, Lift Wing articlequality for 006 to 010. See SOURCES.md in this folder.",
+  "power": {
+    "definition": "majority opinions of the Court authored per term (SCDB term year, 1791 to 2024), one record per justice-term the justice sat; rows.csv carries the justice's last term",
+    "field": "SCDB justice-centered rows where justice == majOpinWriter, counted by term; a justice-term with rows but no authored opinion is a 0 record",
+    "source": "http://scdb.wustl.edu/_brickFiles/Legacy_07/SCDB_Legacy_07_justiceCentered_Citation.csv.zip and http://scdb.wustl.edu/_brickFiles/2025_01/SCDB_2025_01_justiceCentered_Citation.csv.zip (mirror of scdb.la.psu.edu, which sits behind a Cloudflare challenge), downloaded 2026-11-11",
+    "note": "Counts, not dollars; no deflation. Per curiam opinions have no writer and are not counted. Terms before 1791 and the 2025 term have no SCDB record, so justices active only then render as excluded. Opinions are assigned by the Chief (or senior associate in the majority), so the quantity is partly the Chief's choice."
+  },
+  "era": {
+    "field": "start = year of FJC Commission Date of the first Supreme Court service (Recess Appointment Date for the one never-commissioned recess Chief); end = year of Termination Date of the last service, 2026 if sitting",
+    "note": "with per-term power, a justice renders in era year Y only if SCDB has rows for them in term Y"
+  },
+  "variables": {
+    "001": {
+      "name": "Seniority",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "JR",
+        "DS",
+        "SD",
+        "ACD",
+        "CD",
+        "ECD",
+        "CCO"
+      ],
+      "rule": "years on the Court from first commission to termination (2026 if sitting): 0-1 JR, 2-3 DS, 4-5 SD, 6-9 ACD, 10-14 CD, 15-24 ECD, 25+ CCO (shared default bands)",
+      "shortcut": "career total, not tenure at era"
+    },
+    "002": {
+      "name": "Title",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "IC",
+        "LEAD",
+        "MGR",
+        "DIR",
+        "VP",
+        "SVP",
+        "C"
+      ],
+      "rule": "FJC Appointment Title: Associate Justice VP; Chief Justice C (any Chief service, so the 5 elevated justices are C). Two levels only, compressed scale."
+    },
+    "003": {
+      "name": "Credential",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "NONE",
+        "BA",
+        "MA",
+        "PHD",
+        "IVY"
+      ],
+      "rule": "FJC education.csv School and Degree: any school named Harvard, Yale, Columbia (incl. King's College), Princeton (incl. College of New Jersey), Pennsylvania, Brown, Dartmouth or Cornell = IVY; Ph.D., D.Phil., J.S.D. = PHD; LL.B., J.D., LL.M., M.A., A.M., M.Phil., M.D. = MA; bachelor's or college attendance with no degree listed = BA; only 'Read law' or an Inn of Court = NONE; no education record = empty"
+    },
+    "004": null,
+    "005": {
+      "name": "Access",
+      "class": "A",
+      "direct": true,
+      "levels": [
+        "OUT",
+        "LIST",
+        "ROOM",
+        "TABLE",
+        "CALL"
+      ],
+      "rule": "at the justice's last SCDB term: Chief Justice CALL (assigns opinions); senior associate by commission date TABLE (assigns when the Chief is not in the majority); associates whose authored-opinion count is in the lowest third of the associates that term LIST; other associates ROOM. No SCDB term = empty.",
+      "shortcut": "static, taken at the last term; ties at the cutpoint fall to LIST"
+    },
+    "006": {
+      "name": "Visibility",
+      "class": "A",
+      "direct": false,
+      "levels": [
+        "0",
+        "1K",
+        "100K",
+        "1M",
+        "VERIFIED"
+      ],
+      "rule": "wd.visibility: English Wikipedia pageviews in calendar 2025 of the matched article; <1K 0, 1K, 100K, 1M; no article or failed fetch unknown (empty)",
+      "proxy": "shared proxy, see data/SOURCES.md Proxy log"
+    },
+    "007": {
+      "name": "Lineage",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "FIRST-GEN",
+        "SECOND",
+        "LEGACY",
+        "HEIR"
+      ],
+      "rule": "wd.lineage over Wikidata relatives (P22 P25 P26 P40 P3373 P1038): institution positions = Associate Justice Q11144, Chief Justice Q11147, United States federal judge Q1006696, plus peers US representative Q13218630 and US senator Q4416090; a relative holding any P39 SECOND, one of these positions LEGACY, a parent HEIR; no matched Wikidata item = empty",
+      "proxy": "shared proxy, flagged; missing relatives undercount"
+    },
+    "008": {
+      "name": "Language",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "NONE",
+        "ACCENTED",
+        "FLUENT",
+        "NATIVE"
+      ],
+      "rule": "wd.language: P103 native language English NATIVE; P1412 or US birthplace (P19 country) FLUENT or NATIVE per lib; born elsewhere with no native claim ACCENTED; no record empty",
+      "proxy": "shared proxy, flagged; birthplace and declared language only, never names"
+    },
+    "009": {
+      "name": "Appearance",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "UNSEEN",
+        "PLAIN",
+        "POLISHED",
+        "CAMERA-READY"
+      ],
+      "rule": "wd.appearance: age at the last active year (termination year, 2025 if sitting) from FJC Birth Year: <40 CAMERA-READY, 40-54 POLISHED, 55-69 PLAIN, 70+ UNSEEN",
+      "proxy": "shared proxy, flagged; age only, no image-derived judgment"
+    },
+    "010": {
+      "name": "Machine",
+      "class": "X",
+      "direct": false,
+      "levels": [
+        "FLAGGED",
+        "FILTERED",
+        "RANKED",
+        "RECOMMENDED"
+      ],
+      "rule": "wd.machine: Lift Wing enwiki-articlequality on the article's current revision; Stub FLAGGED, Start/C FILTERED, B/GA RANKED, FA RECOMMENDED; no article or failed fetch empty",
+      "proxy": "shared proxy"
+    }
+  },
+  "nulls": {
+    "004": "CourtListener financial-disclosures API returns 'Authentication credentials were not provided' without a key (checked 2026-11-11); Fix the Court PDFs have no summary figures; no bulk source before 1987 in any case"
+  },
+  "defaultEra": [
+    1791,
+    2024
+  ]
+}

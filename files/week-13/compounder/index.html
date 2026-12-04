@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>compounder</title>
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-mabFDogT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CJycRYGh.css">
+</head>
+<body>
+<aside id="panel" aria-label="prescription">
+  <h1>rx order / compounder</h1>
+
+  <label for="specimen">specimen</label>
+  <select id="specimen"></select>
+
+  <label for="rows-file">rows.csv</label>
+  <input id="rows-file" type="file" accept=".csv,text/csv">
+  <label for="power-file">power.csv (optional)</label>
+  <input id="power-file" type="file" accept=".csv,text/csv">
+  <p class="hint"><a href="template/rows.csv" download>download template</a> &middot; <a href="template/README.txt" download>columns</a></p>
+
+  <span id="order-label">order (drag or move; check to include)</span>
+  <ol id="order" aria-labelledby="order-label"></ol>
+
+  <fieldset>
+    <legend>era</legend>
+    <div class="row">
+      <input id="era0" type="number" aria-label="era from" step="1">
+      <input id="era1" type="number" aria-label="era to" step="1" hidden>
+      <label class="inline"><input id="range" type="checkbox"> range</label>
+    </div>
+  </fieldset>
+
+  <div class="row">
+    <label for="depth">depth</label>
+    <input id="depth" type="number" min="1" max="10" step="1" value="7">
+  </div>
+  <div class="row">
+    <label for="seed">seed</label>
+    <input id="seed" type="number" step="1" value="7">
+    <button id="random" type="button">random</button>
+  </div>
+  <div class="row">
+    <label for="style">style</label>
+    <select id="style"><option value="mono">mono</option><option value="seal">seal</option><option value="orbit2">orbit2</option></select>
+  </div>
+  <div class="row">
+    <label for="size">size</label>
+    <select id="size"><option value="11x17">11x17</option><option value="24x36">24x36</option><option value="5.5x8.5">5.5x8.5 book</option></select>
+  </div>
+
+  <div class="row">
+    <button id="export-svg" type="button">export svg</button>
+    <button id="export-pdf" type="button">export pdf</button>
+    <button id="export-plates" type="button" hidden title="one svg per ink, black on white, in register">export plates</button>
+    <label class="inline"><input id="bleed" type="checkbox"> print with bleed</label>
+  </div>
+
+  <div class="row"><span id="caption-label">caption</span><button id="copy-caption" type="button">copy caption</button></div>
+  <pre id="caption" aria-labelledby="caption-label"></pre>
+  <pre id="stats" aria-live="polite"></pre>
+</aside>
+<main id="canvas">
+  <div id="page"></div>
+  <div id="status" aria-live="polite" hidden>rendering...</div>
+</main>
+</body>
+</html>

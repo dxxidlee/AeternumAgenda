@@ -1,0 +1,156 @@
+{
+  "specimen": "sp500-ceos",
+  "name": "S&P 500 CEOs",
+  "row": "one principal executive officer per S&P 500 company, latest tagged fiscal year",
+  "source": "SEC DEF 14A inline XBRL, latest proxy per company (ecd:PeoTotalCompAmt, ecd:PeoName, Summary Compensation Table, beneficial ownership table; US government work); Wikidata company P169/P488/P112 and person items (CC0); Wikipedia S&P 500 constituents with CIK (CC BY-SA); Wikimedia pageviews and Lift Wing articlequality. See SOURCES.md in this folder.",
+  "power": {
+    "definition": "Summary Compensation Table total for the principal executive officer, constant 2025 USD (BLS CPI-U), per fiscal year in power.csv (fiscal years 2021 to 2026 as tagged in the latest proxy); rows.csv carries the latest year",
+    "field": "ix:nonFraction name=ecd:PeoTotalCompAmt with xbrli:context period, from the latest DEF 14A per CIK",
+    "source": "https://www.sec.gov/Archives/edgar/data/<cik>/<accession>/ (raw/proxies/*.htm.meta)",
+    "note": "Duplicate tags deduped. Two PEOs in one fiscal year: the larger total is kept. Deflated by fiscal year end year (2026 at 1.0). Values as reported, including outsized equity grants."
+  },
+  "era": {
+    "field": "start = CEO start year (Wikidata P169 P580, else latest fiscal year minus consecutive PvP years plus 1); end = 2026",
+    "note": "power by fiscal year end year; a row renders in an era only with a record"
+  },
+  "variables": {
+    "001": {
+      "name": "Seniority",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "JR",
+        "DS",
+        "SD",
+        "ACD",
+        "CD",
+        "ECD",
+        "CCO"
+      ],
+      "rule": "years as CEO at the latest fiscal year: <2 JR, 2-4 DS, 4-7 SD, 7-10 ACD, 10-14 CD, 14-20 ECD, 20+ CCO. Start = Wikidata P169 start qualifier for the matched person, else the count of consecutive fiscal years the same PEO holds in the pay-versus-performance table (axis member, or all tagged years when one PEO is tagged without an axis)",
+      "shortcut": "PvP count is a lower bound capped at 5 years; upgrade with earlier proxies"
+    },
+    "002": {
+      "name": "Title",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "IC",
+        "LEAD",
+        "MGR",
+        "DIR",
+        "VP",
+        "SVP",
+        "C"
+      ],
+      "rule": "CEO = SVP; CEO who is also board chair = C. Chair from Wikidata P488 (current) on the company, or 'Chair' between the PEO name and 'Chief Executive Officer' within 200 characters in the proxy text. Two levels only; all rows are top rank"
+    },
+    "003": {
+      "name": "Credential",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "NONE",
+        "BA",
+        "MA",
+        "PHD",
+        "IVY"
+      ],
+      "rule": "wd.credential: Wikidata P69 with P512 degree labels; Ivy = IVY, doctorate/JD/MD = PHD, master's/MBA/professional school = MA, other attendance = BA; no P69 = empty"
+    },
+    "004": {
+      "name": "Wealth",
+      "class": "A",
+      "direct": true,
+      "levels": [
+        "DEBT",
+        "WAGE",
+        "SALARY",
+        "EQUITY",
+        "CAPITAL"
+      ],
+      "rule": "CAPITAL: founder (company P112) or beneficial ownership percent of class >= 5 in the proxy. SALARY: SCT salary >= 50% of SCT total. EQUITY: salary below 50% of total, or salary unparsed and total >= $6M. Empty otherwise",
+      "shortcut": "ownership table parsed for about 70% of PEOs; unparsed rows cannot reach CAPITAL unless founder. Salary parsed for about 60%; the $6M fallback relies on the maximum parsed salary being under $6M (asserted in build.py)"
+    },
+    "005": {
+      "name": "Access",
+      "class": "A",
+      "direct": true,
+      "levels": [
+        "OUT",
+        "LIST",
+        "ROOM",
+        "TABLE",
+        "CALL"
+      ],
+      "rule": "board chair = CALL; CEO on own board = TABLE (every S&P 500 PEO is a director). Compressed to two levels; outside board seats not used"
+    },
+    "006": {
+      "name": "Visibility",
+      "class": "A",
+      "direct": false,
+      "levels": [
+        "0",
+        "1K",
+        "100K",
+        "1M",
+        "VERIFIED"
+      ],
+      "rule": "wd.visibility: 2025 enwiki pageviews of the matched person's article; matched person without an article or with a failed fetch = unknown (empty); unmatched = empty",
+      "proxy": "pageviews stand in for audience; no badge data"
+    },
+    "007": {
+      "name": "Lineage",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "FIRST-GEN",
+        "SECOND",
+        "LEGACY",
+        "HEIR"
+      ],
+      "rule": "wd.lineage with peer position set {Q484876 chief executive officer}: relative with any P39 = SECOND, relative with a CEO position = LEGACY, parent = HEIR",
+      "proxy": "documented Wikidata relatives only; CEO roles are rarely stored as P39, so LEGACY/HEIR are undercounted"
+    },
+    "008": {
+      "name": "Language",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "NONE",
+        "ACCENTED",
+        "FLUENT",
+        "NATIVE"
+      ],
+      "rule": "wd.language: P103 native language, else P1412, else birthplace country (US = NATIVE)",
+      "proxy": "birthplace stands in for accent; flagged"
+    },
+    "009": {
+      "name": "Appearance",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "UNSEEN",
+        "PLAIN",
+        "POLISHED",
+        "CAMERA-READY"
+      ],
+      "rule": "wd.appearance: age at the latest fiscal year from P569; <40 CAMERA-READY, 40-54 POLISHED, 55-69 PLAIN, 70+ UNSEEN",
+      "proxy": "age only; no image judgments"
+    },
+    "010": {
+      "name": "Machine",
+      "class": "X",
+      "direct": true,
+      "levels": [
+        "FLAGGED",
+        "FILTERED",
+        "RANKED",
+        "RECOMMENDED"
+      ],
+      "rule": "wd.machine: Lift Wing articlequality of the person's enwiki article; Stub FLAGGED (no article or failed fetch = unknown, empty), Start/C FILTERED, B/GA RANKED, FA RECOMMENDED"
+    }
+  },
+  "nulls": {},
+  "defaultEra": 2025
+}

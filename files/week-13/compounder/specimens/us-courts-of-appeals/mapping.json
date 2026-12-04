@@ -1,0 +1,136 @@
+{
+  "specimen": "us-courts-of-appeals",
+  "name": "US Courts of Appeals",
+  "row": "one judge who sat on a US Court of Appeals (13 circuits incl. DC and Federal), 1789 to present: 851 people, one row per FJC nid, services on several circuits merged; senior judges kept",
+  "source": "FJC Biographical Directory export (federal-judicial-service, demographics, education; US government work) for roster, dates, title, credential, age (files read from us-supreme-court/raw); CourtListener bulk data (Free Law Project, Creative Commons Public Domain Mark 1.0) for power; Wikidata (CC0), Wikimedia pageviews, Lift Wing articlequality for 006 to 010. See SOURCES.md in this folder.",
+  "power": {
+    "definition": "opinions authored per judge per year: one record per judge-year with at least one opinion matched to the judge, power = count of those opinions summed over all opinion types (lead, combined, unanimous, plurality, concurrence, concurrence in part, dissent, rehearing, remittitur, on the merits)",
+    "field": "raw/courtlistener/authored.csv (nid, year, court, type, n), year = cluster date_filed; summed over court and type to power.csv",
+    "source": "https://storage.courtlistener.com/bulk-data/ dockets, opinion-clusters, opinions, people-db-people, people-db-positions (2026-09-30 files), pulled 2026-11-12 to 2026-11-15 by courtlistener.py; no opinion text kept",
+    "note": "Counts, not dollars; no deflation. Dissents and concurrences count as authored. Per curiam has no author and is excluded. A judge is matched by CourtListener author_id (via fjc_id to FJC nid or jid, else last name + birth year) or, when the opinion has no author_id, by author_str when exactly one judge of that surname served on that court in that year plus or minus one. 72.9% of opinion rows stay unmatched. Matching is thin in the 2020s (2,959 matched rows; 29 of the 305 judges active in 2026 have a matched opinion filed 2024 or later), so late years undercount. Years: 1891 to 2026. A record can fall one year outside a judge's FJC start to end (filing date vs commission year); these are kept. rows.csv power is empty: power lives in power.csv"
+  },
+  "era": {
+    "field": "start = year of first Commission Date on a Court of Appeals (Recess Appointment Date if never commissioned); end = year of last Termination Date, 2026 if sitting",
+    "note": "with per-year power a judge renders in era year Y only if holding a power record for Y; defaultEra is written by scripts/default-era.ts"
+  },
+  "variables": {
+    "001": {
+      "name": "Seniority",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "JR",
+        "DS",
+        "SD",
+        "ACD",
+        "CD",
+        "ECD",
+        "CCO"
+      ],
+      "rule": "years on the Courts of Appeals from first commission to last termination (2026 if sitting), senior status included: 0-1 JR, 2-3 DS, 4-5 SD, 6-9 ACD, 10-14 CD, 15-24 ECD, 25+ CCO (shared default bands)",
+      "shortcut": "career total, not tenure at era"
+    },
+    "002": {
+      "name": "Title",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "IC",
+        "LEAD",
+        "MGR",
+        "DIR",
+        "VP",
+        "SVP",
+        "C"
+      ],
+      "rule": "ever Chief Judge of a circuit (FJC Service as Chief Judge dates, or Appointment Title Chief Justice for the DC Circuit) C; other judge VP. Two levels only, compressed scale.",
+      "shortcut": "career maximum, not title at era"
+    },
+    "003": {
+      "name": "Credential",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "NONE",
+        "BA",
+        "MA",
+        "PHD",
+        "IVY"
+      ],
+      "rule": "FJC education.csv School and Degree, same rule as us-supreme-court: Ivy school name IVY; Ph.D., D.Phil., J.S.D. PHD; LL.B., J.D., LL.M., M.A., M.D., M.B.A. MA; bachelor's or college attendance BA; only 'Read law' NONE; no education record empty"
+    },
+    "004": null,
+    "005": null,
+    "006": {
+      "name": "Visibility",
+      "class": "A",
+      "direct": false,
+      "levels": [
+        "0",
+        "1K",
+        "100K",
+        "1M",
+        "VERIFIED"
+      ],
+      "rule": "wd.visibility: English Wikipedia pageviews in calendar 2025 of the matched article; no article or failed fetch empty",
+      "proxy": "shared proxy, see data/SOURCES.md Proxy log"
+    },
+    "007": {
+      "name": "Lineage",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "FIRST-GEN",
+        "SECOND",
+        "LEGACY",
+        "HEIR"
+      ],
+      "rule": "wd.lineage over Wikidata relatives; institution positions Q1006696 (US federal judge), Q11144, Q11147 (Supreme Court justices); peers Q13218630, Q4416090",
+      "proxy": "shared proxy, flagged; missing relatives undercount"
+    },
+    "008": {
+      "name": "Language",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "NONE",
+        "ACCENTED",
+        "FLUENT",
+        "NATIVE"
+      ],
+      "rule": "wd.language from P103, P1412, P19; no record empty",
+      "proxy": "shared proxy, flagged; birthplace and declared language only"
+    },
+    "009": {
+      "name": "Appearance",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "UNSEEN",
+        "PLAIN",
+        "POLISHED",
+        "CAMERA-READY"
+      ],
+      "rule": "wd.appearance: age at the last year in office (2025 if sitting) from FJC Birth Year: <40 CAMERA-READY, 40-54 POLISHED, 55-69 PLAIN, 70+ UNSEEN",
+      "proxy": "shared proxy, flagged; age only, no image-derived judgment"
+    },
+    "010": {
+      "name": "Machine",
+      "class": "X",
+      "direct": false,
+      "levels": [
+        "FLAGGED",
+        "FILTERED",
+        "RANKED",
+        "RECOMMENDED"
+      ],
+      "rule": "wd.machine: Lift Wing enwiki-articlequality on the current revision; no article or failed fetch empty",
+      "proxy": "shared proxy"
+    }
+  },
+  "nulls": {
+    "004": "no bulk wealth measure for appeals judges: financial disclosures (AO 10) are per-person PDFs from 1979, not bulk, and the CourtListener disclosures API needs a key",
+    "005": "no defensible measure of access for 851 judges across 237 years; left null (RECON.md section 3 left the choice to David)"
+  },
+  "defaultEra": 2019
+}

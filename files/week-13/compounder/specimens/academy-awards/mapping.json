@@ -1,0 +1,148 @@
+{
+  "specimen": "academy-awards",
+  "name": "Academy Award nominees",
+  "row": "one person ever nominated for or awarded Best Actor, Best Actress, Best Supporting Actor, Best Supporting Actress or Best Director (Wikidata P1411/P166 on Q103916, Q103618, Q106291, Q106301, Q103360)",
+  "source": "Wikidata (CC0): P1411 nominated for, P166 award received, P585 point in time, P570 death, P569 birth, P69/P512 education, P19 birthplace, P103/P1412 languages, relatives P22/P25/P26/P40/P3373/P1038 with their P106; Wikimedia pageviews 2025 (CC0); Lift Wing enwiki-articlequality. See SOURCES.md in this folder.",
+  "power": {
+    "definition": "Academy nominations weighted by outcome, nomination 1, win 3, per ceremony year in power.csv; rows.csv carries the career total",
+    "field": "P1411 and P166 statements whose value is one of the five awards, year from the P585 qualifier",
+    "source": "https://www.wikidata.org/wiki/Property:P1411",
+    "note": "A win recorded under P166 replaces the P1411 nomination of the same award and year (weight 3, not 4). Undated statements count in the career total but have no power.csv line. People with no dated statement are dropped (count in SOURCES.md). No dollars, nothing deflated."
+  },
+  "era": {
+    "field": "start = first dated nomination or win year; end = P570 death year, else 2026",
+    "note": "Power is per ceremony year, so a row renders only in years it was nominated."
+  },
+  "variables": {
+    "001": {
+      "name": "Seniority",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "JR",
+        "DS",
+        "SD",
+        "ACD",
+        "CD",
+        "ECD",
+        "CCO"
+      ],
+      "rule": "career span in years from first to last dated nomination or win: <5 JR, 5-10 DS, 10-15 SD, 15-20 ACD, 20-30 CD, 30-40 ECD, 40+ CCO"
+    },
+    "002": {
+      "name": "Title",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "IC",
+        "LEAD",
+        "MGR",
+        "DIR",
+        "VP",
+        "SVP",
+        "C"
+      ],
+      "rule": "category of the person's highest nomination: Supporting Actor or Actress = IC, Best Actor or Actress = MGR, Best Director = DIR. Three levels only, compression documented: the Academy ranks lead above supporting and the director over the cast; VP to C are unused."
+    },
+    "003": {
+      "name": "Credential",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "NONE",
+        "BA",
+        "MA",
+        "PHD",
+        "IVY"
+      ],
+      "rule": "shared wd.credential: Wikidata P69 with P512 degree labels, any Ivy League school = IVY, doctorate or JD or MD = PHD, master's or MBA = MA, bachelor's or unlabeled attendance = BA; no P69 statement = empty (unknown, not NONE)"
+    },
+    "004": null,
+    "005": {
+      "name": "Access",
+      "class": "A",
+      "direct": true,
+      "levels": [
+        "OUT",
+        "LIST",
+        "ROOM",
+        "TABLE",
+        "CALL"
+      ],
+      "rule": "nomination and win counts over the career: nominated only = LIST, 1 win = ROOM, 2 wins = TABLE, 3+ wins = CALL. OUT unused (every row was nominated)."
+    },
+    "006": {
+      "name": "Visibility",
+      "class": "A",
+      "direct": false,
+      "levels": [
+        "0",
+        "1K",
+        "100K",
+        "1M",
+        "VERIFIED"
+      ],
+      "rule": "shared wd.visibility: enwiki user pageviews in calendar 2025: <1K = 0, <100K = 1K, <1M = 100K, else 1M; no article or failed fetch = unknown (empty). VERIFIED unused.",
+      "proxy": "no published follower counts; pageviews are public attention"
+    },
+    "007": {
+      "name": "Lineage",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "FIRST-GEN",
+        "SECOND",
+        "LEGACY",
+        "HEIR"
+      ],
+      "rule": "specimen rule, same level numbers as wd.lineage: a Wikidata relative (P22, P25, P26, P40, P3373, P1038) who is in this nominee set = LEGACY, a parent in the nominee set = HEIR, a relative with occupation (P106) actor, film director or film producer = SECOND, else FIRST-GEN. Oscars are not positions, so the shared P39 institution-position test is replaced by set membership.",
+      "proxy": "documented relatives only; a missing relative statement counts as FIRST-GEN, which undercounts"
+    },
+    "008": {
+      "name": "Language",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "NONE",
+        "ACCENTED",
+        "FLUENT",
+        "NATIVE"
+      ],
+      "rule": "shared wd.language with English and USA: P103 native language English = NATIVE; other native language = FLUENT if P1412 includes English else ACCENTED; no P103: born in the USA (P19 country) = NATIVE, born elsewhere = FLUENT if English in P1412 else ACCENTED; no record = empty",
+      "proxy": "no fluency records; native language and birthplace are the documented stand-ins. Never inferred from names. Flag on the booklet."
+    },
+    "009": {
+      "name": "Appearance",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "UNSEEN",
+        "PLAIN",
+        "POLISHED",
+        "CAMERA-READY"
+      ],
+      "rule": "shared wd.appearance: age at the last dated nomination year from P569: under 40 CAMERA-READY, 40-54 POLISHED, 55-69 PLAIN, 70+ UNSEEN",
+      "proxy": "age is the only documented public measure; height (P2048) covers 22% and is dropped. Never from images."
+    },
+    "010": {
+      "name": "Machine",
+      "class": "X",
+      "direct": false,
+      "levels": [
+        "FLAGGED",
+        "FILTERED",
+        "RANKED",
+        "RECOMMENDED"
+      ],
+      "rule": "shared wd.machine: Lift Wing enwiki-articlequality prediction on the current enwiki revision: Stub FLAGGED (no article or failed fetch = unknown, empty), Start or C FILTERED, B or GA RANKED, FA RECOMMENDED",
+      "proxy": "an algorithm's ranking of the person's article stands in for platform status"
+    }
+  },
+  "nulls": {
+    "004": "no public wealth data: Forbes ToS forbids storage, Wikidata P2218 net worth is near empty for this population"
+  },
+  "defaultEra": [
+    1929,
+    2026
+  ]
+}

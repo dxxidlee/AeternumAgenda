@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "us-congress",
+    "name": "US Congress",
+    "status": "ready",
+    "hasPower": true
+  },
+  {
+    "slug": "us-supreme-court",
+    "name": "US Supreme Court",
+    "status": "ready",
+    "hasPower": true
+  },
+  {
+    "slug": "us-cabinet",
+    "name": "US Cabinet",
+    "status": "ready",
+    "hasPower": true
+  },
+  {
+    "slug": "us-courts-of-appeals",
+    "name": "US Courts of Appeals",
+    "status": "ready",
+    "hasPower": true
+  },
+  {
+    "slug": "sp500-ceos",
+    "name": "S&P 500 CEOs",
+    "status": "ready",
+    "hasPower": true
+  },
+  {
+    "slug": "sp500-boards",
+    "name": "S&P 500 boards",
+    "status": "ready",
+    "hasPower": false
+  },
+  {
+    "slug": "research-university-presidents",
+    "name": "Research university presidents",
+    "status": "ready",
+    "hasPower": true
+  },
+  {
+    "slug": "academy-awards",
+    "name": "Academy Award nominees",
+    "status": "ready",
+    "hasPower": true
+  },
+  {
+    "slug": "nobel-laureates",
+    "name": "Nobel laureates",
+    "status": "ready",
+    "hasPower": true
+  },
+  {
+    "slug": "moma-board",
+    "name": "MoMA board",
+    "status": "ready",
+    "hasPower": true
+  }
+]

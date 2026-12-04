@@ -1,0 +1,146 @@
+{
+  "specimen": "nobel-laureates",
+  "name": "Nobel laureates",
+  "row": "one person laureate, 1901 to 2026 (organizations dropped); people with two prizes are one row",
+  "source": "Nobel Prize API v2.1 laureates endpoint (CC0): nobelPrizes[].awardYear, portion, prizeAmountAdjusted, affiliations, birth.date, birth.place.countryNow, death.date, wikidata.id, wikipedia.slug; Wikidata (CC0) joined by wikidata.id: P69/P512/P585/P582 education, P184 doctoral advisor, relatives; Wikimedia pageviews 2025 (CC0); Lift Wing enwiki-articlequality. See SOURCES.md in this folder.",
+  "power": {
+    "definition": "Nobel prize share (portion 1, 1/2, 1/3, 1/4) per award year in power.csv; rows.csv carries the summed share over all prizes",
+    "field": "nobelPrizes[].portion, year nobelPrizes[].awardYear",
+    "source": "https://api.nobelprize.org/2.1/laureates?limit=1100",
+    "note": "The committee's own split. 1/3 written as 0.3333. Declined (2) and restricted (1) prizes are kept: the committee awarded them. Not dollars, nothing deflated."
+  },
+  "era": {
+    "field": "start = first awardYear; end = death.date year, else 2026",
+    "note": "Power is per award year, so a row renders only in its award year(s)."
+  },
+  "variables": {
+    "001": {
+      "name": "Seniority",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "JR",
+        "DS",
+        "SD",
+        "ACD",
+        "CD",
+        "ECD",
+        "CCO"
+      ],
+      "rule": "years from doctorate to first award: <5 JR, 5-10 DS, 10-15 SD, 15-20 ACD, 20-30 CD, 30-40 ECD, 40+ CCO. Doctorate year = P585 or P582 on the Wikidata P69 statement whose P512 degree is a doctorate. Fallback when no dated doctorate (flagged, count in SOURCES.md): age at first award minus 30 on the same bands, i.e. a career assumed to start at 30. No birth year = empty."
+    },
+    "002": null,
+    "003": {
+      "name": "Credential",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "NONE",
+        "BA",
+        "MA",
+        "PHD",
+        "IVY"
+      ],
+      "rule": "shared wd.credential: Wikidata P69 with P512 degree labels, any Ivy League school = IVY, doctorate (P512, P184 advisor or P1026 thesis) or JD or MD = PHD, master's or MBA = MA, bachelor's or unlabeled attendance = BA; no P69 statement = empty (unknown, not NONE)"
+    },
+    "004": {
+      "name": "Wealth",
+      "class": "A",
+      "direct": true,
+      "levels": [
+        "DEBT",
+        "WAGE",
+        "SALARY",
+        "EQUITY",
+        "CAPITAL"
+      ],
+      "rule": "prize money received: prizeAmountAdjusted x portion summed over the person's prizes, SEK as published by the Nobel Foundation (inflation adjusted by them, nothing converted here), banded by quartile over the 1,000 laureates: lowest quartile WAGE, second SALARY, third EQUITY, top CAPITAL. DEBT unused. This is prize money, not net worth. Cuts in SOURCES.md."
+    },
+    "005": {
+      "name": "Access",
+      "class": "A",
+      "direct": true,
+      "levels": [
+        "OUT",
+        "LIST",
+        "ROOM",
+        "TABLE",
+        "CALL"
+      ],
+      "rule": "affiliations recorded at award time: none OUT, one LIST, one and it is among the 20 institutions with the most laureate affiliations in this dataset ROOM, two or more TABLE, a Wikidata P184 doctoral advisor who is also a laureate and shares an award-time affiliation with this person CALL. Institutions matched on the API nameNow field."
+    },
+    "006": {
+      "name": "Visibility",
+      "class": "A",
+      "direct": false,
+      "levels": [
+        "0",
+        "1K",
+        "100K",
+        "1M",
+        "VERIFIED"
+      ],
+      "rule": "shared wd.visibility: enwiki user pageviews in calendar 2025 of the article at wikipedia.slug: <1K = 0, <100K = 1K, <1M = 100K, else 1M; no article or failed fetch = unknown (empty). VERIFIED unused.",
+      "proxy": "no published follower counts; pageviews are public attention"
+    },
+    "007": {
+      "name": "Lineage",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "FIRST-GEN",
+        "SECOND",
+        "LEGACY",
+        "HEIR"
+      ],
+      "rule": "specimen rule, same level numbers as wd.lineage: a Wikidata relative (P22, P25, P26, P40, P3373, P1038) who is a laureate = HEIR, a P184 doctoral advisor who is a laureate = LEGACY, a P184 advisor who is not a laureate = SECOND, else FIRST-GEN. Scientific descent replaces the shared P39 institution-position test.",
+      "proxy": "documented advisors and relatives only; a missing statement counts as FIRST-GEN, which undercounts"
+    },
+    "008": {
+      "name": "Language",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "NONE",
+        "ACCENTED",
+        "FLUENT",
+        "NATIVE"
+      ],
+      "rule": "API birth.place.countryNow versus the countryNow of any award-time affiliation: same country NATIVE, different ACCENTED, no affiliation or no birth country = empty. FLUENT and NONE unused.",
+      "proxy": "the award-time country stands in for the laureate's working language; a laureate working abroad is assumed to work in a second language. Country, not language, and never inferred from names. Flag on the booklet."
+    },
+    "009": {
+      "name": "Appearance",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "UNSEEN",
+        "PLAIN",
+        "POLISHED",
+        "CAMERA-READY"
+      ],
+      "rule": "shared wd.appearance: age at first award year from API birth.date: under 40 CAMERA-READY, 40-54 POLISHED, 55-69 PLAIN, 70+ UNSEEN",
+      "proxy": "age is the only documented public measure. Never from images. Overlaps the 001 fallback for laureates without a dated doctorate."
+    },
+    "010": {
+      "name": "Machine",
+      "class": "X",
+      "direct": false,
+      "levels": [
+        "FLAGGED",
+        "FILTERED",
+        "RANKED",
+        "RECOMMENDED"
+      ],
+      "rule": "shared wd.machine: Lift Wing enwiki-articlequality prediction on the current revision of the article at wikipedia.slug: Stub FLAGGED (no article or failed fetch = unknown, empty), Start or C FILTERED, B or GA RANKED, FA RECOMMENDED",
+      "proxy": "an algorithm's ranking of the person's article stands in for platform status"
+    }
+  },
+  "nulls": {
+    "002": "no role rank: every laureate holds the same title, there is no hierarchy of positions inside the prize"
+  },
+  "defaultEra": [
+    1901,
+    2026
+  ]
+}

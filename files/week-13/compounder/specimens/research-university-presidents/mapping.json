@@ -1,0 +1,137 @@
+{
+  "specimen": "research-university-presidents",
+  "name": "Research university presidents",
+  "row": "one head (president or chancellor) of one of the 69 US member universities of the Association of American Universities (AAU, membership as of the 2024-11-20 list), founding to 2026, one row per person per contiguous term; the 8 Ivies per their official roster pages (acting and interim included where listed, Penn provosts before 1930), the other 61 per the English Wikipedia list page of that school's presidents or chancellors (acting and interim included where listed)",
+  "source": "AAU member list (aau.edu, 2024-11-20 list, archived copy 2025-11-30); official president pages of the 8 Ivies; English Wikipedia list pages for 61 schools (CC BY-SA); IPEDS HD2023 for UNITIDs and IPEDS Finance complete data files FY1980 to FY2023 (NCES, public domain); Wikidata (CC0). See SOURCES.md in this folder.",
+  "power": {
+    "definition": "Endowment market value at fiscal year end of the institution the person led, constant 2025 USD (BLS CPI-U, deflated by fiscal year), assigned per fiscal year to the president in office (the president with the latest start year not after the fiscal year); rows.csv carries the latest fiscal year with a record for that row",
+    "field": "IPEDS Finance: F2H02 (FASB form F2, private universities, FY2003 to FY2023), F1H02 (GASB form F1A, public universities, FY2003 to FY2023), H022 (old GASB form F1, publics only, FY1997 to FY2002; and all institutions FY1989, FY1991 to FY1996), E22 (FY1980, FY1984 to FY1986), all 'value of endowment assets at the end of the fiscal year, market'",
+    "source": "https://nces.ed.gov/ipeds/datacenter/data/F{yy}{yy}_F2.zip and F{yy}{yy}_F1A.zip (FY2003 to FY2023), F{yy}{yy}_F1.zip (FY1997 to FY2002), F19yy_H.zip, F9495_H.zip, F9596_H.zip, F1980.zip, F1984-F1986.zip",
+    "note": "No record (row excluded in those eras) before FY1980, for FY1981-83, FY1987-88, FY1990 (no NCES file with endowment assets found), FY1997-2002 for FASB filers (the F2 of those years has no endowment part) and for F1A filers in FY2002 (the first F1A has no endowment part), FY2024 on (not yet released). A zero or blank endowment cell is no record, not zero (schools and years listed in SOURCES.md; University of Colorado Boulder reports none since FY2003, the system foundation holds its endowment). File label year is the fiscal year (F0708_F2 = FY2008, checked against Harvard FY2008 36.9B and FY2009 26.0B; F0708_F1A checked on Michigan FY2008 > FY2009). A transition year goes to the incoming president."
+  },
+  "era": {
+    "field": "start = first year of the term, end = last year of the term or 2026 if sitting; per-year power in power.csv, so pre-1980 rows render only in eras without per-year power",
+    "note": "One row per person: Benjamin Moore (Columbia) keeps his 1801-1811 term only (1775-76 pro tempore dropped); Andrew Cordier and J. Larry Jameson merge their acting/interim and full terms into one row with title C; Josiah Penniman (Penn provost) starts 1921 as acting provost; Penn provost terms are cut at 1930. Non-Ivy rows: adjacent terms of the same person (acting then full) merge into one row with title C."
+  },
+  "variables": {
+    "001": {
+      "name": "Seniority",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "JR",
+        "DS",
+        "SD",
+        "ACD",
+        "CD",
+        "ECD",
+        "CCO"
+      ],
+      "rule": "years in office (end minus start, sitting presidents to 2026): <2 JR, 2-5 DS, 5-10 SD, 10-15 ACD, 15-20 CD, 20-30 ECD, 30+ CCO"
+    },
+    "002": {
+      "name": "Title",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "IC",
+        "LEAD",
+        "MGR",
+        "DIR",
+        "VP",
+        "SVP",
+        "C"
+      ],
+      "rule": "president or chancellor (the head the roster page lists) = C; Penn provost before 1930 = C (head of the institution); acting, interim or pro tempore per the roster page = SVP"
+    },
+    "003": {
+      "name": "Credential",
+      "class": "E",
+      "direct": true,
+      "levels": [
+        "NONE",
+        "BA",
+        "MA",
+        "PHD",
+        "IVY"
+      ],
+      "rule": "wd.credential: Wikidata P69 with P512 degree; any Ivy school (or a school whose parent is one) = IVY; doctorate, JD, MD = PHD; master's or MBA = MA; bachelor's or unlabeled attendance = BA; no P69 or no Wikidata item = empty"
+    },
+    "004": null,
+    "005": null,
+    "006": {
+      "name": "Visibility",
+      "class": "A",
+      "direct": false,
+      "levels": [
+        "0",
+        "1K",
+        "100K",
+        "1M",
+        "VERIFIED"
+      ],
+      "rule": "wd.visibility: 2025 English Wikipedia user pageviews of the article, <1K 0, <100K 1K, <1M 100K, else 1M; no article or failed fetch = empty",
+      "proxy": "pageviews as public attention, shared proxy"
+    },
+    "007": {
+      "name": "Lineage",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "FIRST-GEN",
+        "SECOND",
+        "LEGACY",
+        "HEIR"
+      ],
+      "rule": "wd.lineage: no relative with a Wikidata position = FIRST-GEN; relative with any P39 = SECOND; relative held a presidency item of Harvard, Yale, Princeton or Columbia (Q19588706, Q116886729, Q255125, Q21406629) = LEGACY, a parent did = HEIR; no Wikidata item = empty",
+      "proxy": "Wikidata relatives undercount family ties; presidency position items are known only for Harvard, Yale, Princeton and Columbia, so LEGACY/HEIR can only fire for those four schools"
+    },
+    "008": {
+      "name": "Language",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "NONE",
+        "ACCENTED",
+        "FLUENT",
+        "NATIVE"
+      ],
+      "rule": "wd.language with English and USA: P103 English = NATIVE; other native language = ACCENTED or FLUENT by P1412; else birthplace in the USA = NATIVE (FLUENT if P1412 lists other languages only), abroad = ACCENTED or FLUENT",
+      "proxy": "native language or birthplace stands in for language position; colonial-era presidents born in England count as abroad, flagged"
+    },
+    "009": {
+      "name": "Appearance",
+      "class": "B",
+      "direct": false,
+      "levels": [
+        "UNSEEN",
+        "PLAIN",
+        "POLISHED",
+        "CAMERA-READY"
+      ],
+      "rule": "wd.appearance: age at the start of the term from Wikidata P569: <40 CAMERA-READY, 40-54 POLISHED, 55-69 PLAIN, 70+ UNSEEN",
+      "proxy": "age only, the only documented public measure; ethics policy in the booklet"
+    },
+    "010": {
+      "name": "Machine",
+      "class": "X",
+      "direct": false,
+      "levels": [
+        "FLAGGED",
+        "FILTERED",
+        "RANKED",
+        "RECOMMENDED"
+      ],
+      "rule": "wd.machine: Lift Wing enwiki-articlequality on the current revision: Stub FLAGGED, Start/C FILTERED, B/GA RANKED, FA RECOMMENDED; no article or failed fetch = empty",
+      "proxy": "a model's grade of the person's article as the machine's assignment, shared proxy"
+    }
+  },
+  "nulls": {
+    "004": "Form 990 Part VII compensation exists only for private-university presidents in office FY2001+ and is not exposed by the ProPublica API; public universities file no 990; not a defensible gate for the whole specimen",
+    "005": "no public, uniform measure of access for university presidents across 390 years"
+  },
+  "defaultEra": [
+    1980,
+    2023
+  ]
+}
