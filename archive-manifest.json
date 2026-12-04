@@ -102,6 +102,14 @@
    "summary": "",
    "questions": "",
    "next": ""
+  },
+  {
+   "id": "w-2026-12-04",
+   "start": "2026-12-04",
+   "title": "",
+   "summary": "",
+   "questions": "",
+   "next": ""
   }
  ],
  "items": [
@@ -3495,6 +3503,16 @@
    "src": "files/week-10/rx-order-1st-draft.pdf",
    "poster": "files/week-10/posters/rx-order-1st-draft.jpg",
    "added": "2026-10-30"
+  },
+  {
+   "added": "2026-12-04",
+   "format": "pdf",
+   "id": "6f8k70t",
+   "kind": "Presentation",
+   "poster": "files/week-15/posters/Thesis_Proposal_Final.jpg",
+   "src": "files/week-15/Thesis_Proposal_Final.pdf",
+   "title": "Thesis Proposal",
+   "week": "w-2026-12-04"
   }
  ]
 }
