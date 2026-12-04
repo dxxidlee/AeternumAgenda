@@ -112,16 +112,16 @@
    "next": ""
   },
   {
-   "id": "w-2026-11-20",
-   "start": "2026-11-20",
+   "id": "w-2026-11-13",
+   "start": "2026-11-13",
    "title": "",
    "summary": "",
    "questions": "",
    "next": ""
   },
   {
-   "id": "w-2026-11-27",
-   "start": "2026-11-27",
+   "id": "w-2026-11-20",
+   "start": "2026-11-20",
    "title": "",
    "summary": "",
    "questions": "",
@@ -3539,173 +3539,173 @@
    "week": "w-2026-12-04"
   },
   {
-   "added": "2026-11-27",
+   "added": "2026-11-20",
    "format": "pdf",
    "id": "rzo49vm",
    "kind": "Presentation",
-   "src": "files/week-14/Prototype_II_Final_Presentation.pdf",
+   "src": "files/week-13/Prototype_II_Final_Presentation.pdf",
    "title": "Prototype II Final Presentation",
-   "week": "w-2026-11-27",
-   "poster": "files/week-14/posters/Prototype_II_Final_Presentation.jpg"
+   "week": "w-2026-11-20",
+   "poster": "files/week-13/posters/Prototype_II_Final_Presentation.jpg"
   },
   {
-   "added": "2026-11-27",
+   "added": "2026-11-20",
    "format": "image",
    "id": "3xfw2ib",
    "kind": "Prototype",
-   "src": "files/week-14/RxOrderDisplay-specimen.png",
+   "src": "files/week-13/RxOrderDisplay-specimen.png",
    "title": "RX Order Display V3, Specimen and Font",
-   "week": "w-2026-11-27",
-   "url": "files/week-14/RxOrderDisplay.otf"
+   "week": "w-2026-11-20",
+   "url": "files/week-13/RxOrderDisplay.otf"
   },
   {
-   "added": "2026-11-27",
+   "added": "2026-11-20",
    "format": "image",
    "id": "mevrd84",
    "kind": "Experiment",
-   "src": "files/week-14/RX_Order_Display_Balance.png",
+   "src": "files/week-13/RX_Order_Display_Balance.png",
    "title": "RX Order Display, Spacing Before and After",
-   "week": "w-2026-11-27"
+   "week": "w-2026-11-20"
   },
   {
-   "added": "2026-11-27",
+   "added": "2026-11-20",
    "format": "image",
    "id": "yjyt88d",
    "kind": "Prototype",
-   "src": "files/week-14/1-RxOrderDisplay-cascade-4x5.png",
+   "src": "files/week-13/1-RxOrderDisplay-cascade-4x5.png",
    "title": "RX Order Display, Cascade",
-   "week": "w-2026-11-27"
+   "week": "w-2026-11-20"
   },
   {
-   "added": "2026-11-27",
+   "added": "2026-11-20",
    "format": "image",
    "id": "8b12p50",
    "kind": "Prototype",
-   "src": "files/week-14/theroaringlion.png",
+   "src": "files/week-13/theroaringlion.png",
    "title": "The Roaring Lion",
-   "week": "w-2026-11-27"
+   "week": "w-2026-11-20"
   },
   {
-   "added": "2026-11-27",
+   "added": "2026-11-20",
    "format": "video",
    "id": "k6ru4i9",
    "kind": "Prototype",
-   "src": "files/week-14/RxOrderDisplay-bezier-4x5-4K-light_1.mp4",
+   "src": "files/week-13/RxOrderDisplay-bezier-4x5-4K-light_1.mp4",
    "title": "RX Order Display, Bezier",
-   "week": "w-2026-11-27",
-   "poster": "files/week-14/posters/RxOrderDisplay-bezier-4x5-4K-light_1.jpg"
+   "week": "w-2026-11-20",
+   "poster": "files/week-13/posters/RxOrderDisplay-bezier-4x5-4K-light_1.jpg"
   },
   {
-   "added": "2026-11-27",
+   "added": "2026-11-20",
    "format": "video",
    "id": "z13sl2u",
    "kind": "Prototype",
-   "src": "files/week-14/RxOrderDisplay-flip-4x5-4K-light_1.mp4",
+   "src": "files/week-13/RxOrderDisplay-flip-4x5-4K-light_1.mp4",
    "title": "RX Order Display, Flip",
-   "week": "w-2026-11-27",
-   "poster": "files/week-14/posters/RxOrderDisplay-flip-4x5-4K-light_1.jpg"
+   "week": "w-2026-11-20",
+   "poster": "files/week-13/posters/RxOrderDisplay-flip-4x5-4K-light_1.jpg"
   },
   {
-   "added": "2026-11-20",
+   "added": "2026-11-13",
    "format": "link",
    "id": "63tk0gt",
    "kind": "Prototype",
-   "url": "files/week-13/compounder/index.html",
+   "url": "files/week-12/compounder/index.html",
    "embed": true,
-   "poster": "files/week-13/posters/compounder.jpg",
+   "poster": "files/week-12/posters/compounder.jpg",
    "title": "RX Order Compounder",
    "notes": "The Compounder: a generative system that renders any power hierarchy as a poster. Ten institutions, ten variables, whitespace is power.",
-   "week": "w-2026-11-20"
+   "week": "w-2026-11-13"
   },
   {
-   "added": "2026-11-20",
+   "added": "2026-11-13",
    "format": "image",
    "id": "4dkl3xa",
    "kind": "Prototype",
-   "src": "files/week-13/prints/p2-academy-awards.svg",
+   "src": "files/week-12/prints/p2-academy-awards.svg",
    "title": "Prototype II Prints: Academy Awards",
-   "week": "w-2026-11-20"
+   "week": "w-2026-11-13"
   },
   {
-   "added": "2026-11-20",
+   "added": "2026-11-13",
    "format": "image",
    "id": "bnojjtv",
    "kind": "Prototype",
-   "src": "files/week-13/prints/p2-moma-board.svg",
+   "src": "files/week-12/prints/p2-moma-board.svg",
    "title": "Prototype II Prints: MoMA Board",
-   "week": "w-2026-11-20"
+   "week": "w-2026-11-13"
   },
   {
-   "added": "2026-11-20",
+   "added": "2026-11-13",
    "format": "image",
    "id": "r61crsg",
    "kind": "Prototype",
-   "src": "files/week-13/prints/p2-nobel-laureates.svg",
+   "src": "files/week-12/prints/p2-nobel-laureates.svg",
    "title": "Prototype II Prints: Nobel Laureates",
-   "week": "w-2026-11-20"
+   "week": "w-2026-11-13"
   },
   {
-   "added": "2026-11-20",
+   "added": "2026-11-13",
    "format": "image",
    "id": "igtq91s",
    "kind": "Prototype",
-   "src": "files/week-13/prints/p2-research-university-presidents.svg",
+   "src": "files/week-12/prints/p2-research-university-presidents.svg",
    "title": "Prototype II Prints: Research University Presidents",
-   "week": "w-2026-11-20"
+   "week": "w-2026-11-13"
   },
   {
-   "added": "2026-11-20",
+   "added": "2026-11-13",
    "format": "image",
    "id": "xc1n97h",
    "kind": "Prototype",
-   "src": "files/week-13/prints/p2-sp500-boards.svg",
+   "src": "files/week-12/prints/p2-sp500-boards.svg",
    "title": "Prototype II Prints: S&P 500 Boards",
-   "week": "w-2026-11-20"
+   "week": "w-2026-11-13"
   },
   {
-   "added": "2026-11-20",
+   "added": "2026-11-13",
    "format": "image",
    "id": "19s6d4g",
    "kind": "Prototype",
-   "src": "files/week-13/prints/p2-sp500-ceos.svg",
+   "src": "files/week-12/prints/p2-sp500-ceos.svg",
    "title": "Prototype II Prints: S&P 500 CEOs",
-   "week": "w-2026-11-20"
+   "week": "w-2026-11-13"
   },
   {
-   "added": "2026-11-20",
+   "added": "2026-11-13",
    "format": "image",
    "id": "qhsmksw",
    "kind": "Prototype",
-   "src": "files/week-13/prints/p2-us-cabinet.svg",
+   "src": "files/week-12/prints/p2-us-cabinet.svg",
    "title": "Prototype II Prints: US Cabinet",
-   "week": "w-2026-11-20"
+   "week": "w-2026-11-13"
   },
   {
-   "added": "2026-11-20",
+   "added": "2026-11-13",
    "format": "image",
    "id": "ih5wd1s",
    "kind": "Prototype",
-   "src": "files/week-13/prints/p2-us-congress.svg",
+   "src": "files/week-12/prints/p2-us-congress.svg",
    "title": "Prototype II Prints: US Congress",
-   "week": "w-2026-11-20"
+   "week": "w-2026-11-13"
   },
   {
-   "added": "2026-11-20",
+   "added": "2026-11-13",
    "format": "image",
    "id": "jk6fc8u",
    "kind": "Prototype",
-   "src": "files/week-13/prints/p2-us-courts-of-appeals.svg",
+   "src": "files/week-12/prints/p2-us-courts-of-appeals.svg",
    "title": "Prototype II Prints: US Courts of Appeals",
-   "week": "w-2026-11-20"
+   "week": "w-2026-11-13"
   },
   {
-   "added": "2026-11-20",
+   "added": "2026-11-13",
    "format": "image",
    "id": "jd2gbtw",
    "kind": "Prototype",
-   "src": "files/week-13/prints/p2-us-supreme-court.svg",
+   "src": "files/week-12/prints/p2-us-supreme-court.svg",
    "title": "Prototype II Prints: US Supreme Court",
-   "week": "w-2026-11-20"
+   "week": "w-2026-11-13"
   },
   {
    "added": "2026-11-06",
